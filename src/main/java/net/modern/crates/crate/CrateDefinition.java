@@ -1,5 +1,3 @@
-//made with love by nyxon
-
 package net.modern.crates.crate;
 
 import net.modern.crates.gui.preview.CratePreviewConfig;

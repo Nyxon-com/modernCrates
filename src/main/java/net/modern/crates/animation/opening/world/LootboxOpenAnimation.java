@@ -1,5 +1,3 @@
-//made with love by nyxon
-
 package net.modern.crates.animation.opening.world;
 
 import net.modern.crates.ModernCrates;

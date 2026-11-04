@@ -1,5 +1,3 @@
-//made with love by nyxon
-
 package net.modern.crates.config;
 
 import com.github.benmanes.caffeine.cache.Cache;

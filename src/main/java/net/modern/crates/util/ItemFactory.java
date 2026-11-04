@@ -1,5 +1,3 @@
-//made with love by nyxon
-
 package net.modern.crates.util;
 
 import net.modern.crates.config.MiniMessageService;

@@ -1,5 +1,3 @@
-//made with love by nyxon
-
 package net.modern.crates.animation;
 
 import org.bukkit.inventory.Inventory;

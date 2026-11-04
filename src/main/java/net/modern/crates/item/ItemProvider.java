@@ -1,5 +1,3 @@
-//made with love by nyxon
-
 package net.modern.crates.item;
 
 public enum ItemProvider {

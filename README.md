@@ -1,16 +1,16 @@
 # ModernCrates
 
-Crate per Paper 1.21. Chiavi fisiche, virtuali e lootbox, editor in game, preview per slot. Item vanilla, MMOItems, ItemsAdder e Nexo.
+Crate per Paper 26.2 (`paper-api` 26.2.build.134, Java 25, versione 1.0.1). Chiavi fisiche, virtuali e lootbox, editor in game, preview per slot. Item vanilla, MMOItems, ItemsAdder e Nexo.
 
-Cartella dati: `plugins/ModernCrates/`  
-JAR: `ModernCrates-1.0.0.jar`
+Cartella dati: `plugins/modernCrates/`  
+JAR: `build/libs/modernCrates-1.0.1.jar`
 
 ## Requisiti
 
 | Dipendenza | Versione | Obbligatorio |
 | :--- | :--- | :--- |
-| Paper | 1.21.x | Sì |
-| Java | 21+ | Sì |
+| Paper | 26.2 | Sì |
+| Java | 25 | Sì |
 | PlaceholderAPI | 2.11+ | No |
 | MMOItems | 6.9+ | No |
 | ItemsAdder | 3.x / 4.x | No |
@@ -20,7 +20,7 @@ JAR: `ModernCrates-1.0.0.jar`
 
 1. Metti il JAR in `plugins/`.
 2. Avvia il server: vengono creati `config.yml`, `messages.yml`, `animations.yml`, `keys.yml` e `crates/example.yml`.
-3. Per MySQL/MariaDB modifica `database` in `config.yml`. SQLite parte da solo (`plugins/ModernCrates/data.db`).
+3. Per MySQL/MariaDB modifica `database` in `config.yml`. SQLite parte da solo (`plugins/modernCrates/data.db`).
 4. `/crate reload` o riavvio.
 
 ## Quick start
@@ -197,7 +197,7 @@ database:
   driver: sqlite   # sqlite | mysql | mariadb
 ```
 
-SQLite: `plugins/ModernCrates/data.db` (aperture, leaderboard, chiavi virtuali, milestone). MySQL: `driver: mysql`, `host`, `port`, `database`, `user`, `password`.
+SQLite: `plugins/modernCrates/data.db` (aperture, leaderboard, chiavi virtuali, milestone). MySQL: `driver: mysql`, `host`, `port`, `database`, `user`, `password`.
 
 ## License
 

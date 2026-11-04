@@ -1,5 +1,3 @@
-//made with love by nyxon
-
 package net.modern.crates.item;
 
 import net.kyori.adventure.text.Component;

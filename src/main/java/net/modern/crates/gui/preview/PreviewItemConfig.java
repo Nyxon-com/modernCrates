@@ -1,5 +1,3 @@
-//made with love by nyxon
-
 package net.modern.crates.gui.preview;
 
 import net.modern.crates.item.ItemSpec;

@@ -1,27 +1,27 @@
 # ModernCrates
 
-Crate per Paper 26.2 (`paper-api` 26.2.build.134, Java 25, versione 1.0.1). Chiavi fisiche, virtuali e lootbox, editor in game, preview per slot. Item vanilla, MMOItems, ItemsAdder e Nexo.
+Crates for Paper 26.2 (`paper-api` 26.2.build.134, Java 25, version 1.0.1). Physical keys, virtual keys, and lootboxes, an in-game editor, and a per-slot preview. Rewards can be vanilla, MMOItems, ItemsAdder, or Nexo.
 
-Cartella dati: `plugins/modernCrates/`  
+Data folder: `plugins/modernCrates/`
 JAR: `build/libs/modernCrates-1.0.1.jar`
 
-## Requisiti
+## Requirements
 
-| Dipendenza | Versione | Obbligatorio |
+| Dependency | Version | Required |
 | :--- | :--- | :--- |
-| Paper | 26.2 | Sì |
-| Java | 25 | Sì |
+| Paper | 26.2 | Yes |
+| Java | 25 | Yes |
 | PlaceholderAPI | 2.11+ | No |
 | MMOItems | 6.9+ | No |
 | ItemsAdder | 3.x / 4.x | No |
 | Nexo | 1.10+ | No |
 
-## Installazione
+## Install
 
-1. Metti il JAR in `plugins/`.
-2. Avvia il server: vengono creati `config.yml`, `messages.yml`, `animations.yml`, `keys.yml` e `crates/example.yml`.
-3. Per MySQL/MariaDB modifica `database` in `config.yml`. SQLite parte da solo (`plugins/modernCrates/data.db`).
-4. `/crate reload` o riavvio.
+1. Put the JAR in `plugins/`.
+2. Start the server. It creates `config.yml`, `messages.yml`, `animations.yml`, `keys.yml`, and `crates/example.yml`.
+3. For MySQL or MariaDB, edit `database` in `config.yml`. SQLite works on its own (`plugins/modernCrates/data.db`).
+4. `/crate reload` or restart.
 
 ## Quick start
 
@@ -33,58 +33,58 @@ JAR: `build/libs/modernCrates-1.0.1.jar`
 /chiave
 ```
 
-## Comandi
+## Commands
 
-Permessi: `nyxoncrates.admin` (op), `nyxoncrates.key` (give/take/set), `nyxoncrates.item`, `nyxoncrates.preview` (dichiarato, la preview non lo controlla), `nyxoncrates.open.*` (default true).
+Permissions: `nyxoncrates.admin` (op), `nyxoncrates.key` (give/take/set), `nyxoncrates.item`, `nyxoncrates.preview` (declared; the preview does not check it), `nyxoncrates.open.*` (default true).
 
 ### `/crate`
 
-| Comando | Cosa fa | Permesso |
+| Command | What it does | Permission |
 | :--- | :--- | :--- |
-| `/crate give <player> <crate> [qty]` | Chiave fisica o saldo virtuale, in base al `key-type` | `admin` o `key` |
-| `/crate take <player> <crate> [qty]` | Toglie prima le chiavi in inventario, poi il saldo virtuale | `admin` o `key` |
-| `/crate set <player> <crate> <qty>` | Imposta solo il saldo virtuale | `admin` o `key` |
-| `/crate lootbox <player> <crate> [qty]` | Dà il forziere in mano | `admin` o `key` |
-| `/crate item <crate> [qty]` | Item per piazzare il blocco crate | `item` o `admin` |
-| `/crate place <crate>` | Piazza la crate sul blocco mirato | `admin` |
-| `/crate break` | Rimuove la crate mirata (hologram compresi) | `admin` |
-| `/crate preview <crate>` | Apre la GUI anteprima | nessuno in codice |
-| `/crate open <crate>` | Apre se hai chiave o lootbox | `nyxoncrates.open.<crate>` o `open.*` |
-| `/crate open <player> <crate>` | Stesso controllo sul **target** | `admin` |
-| `/open …` | Alias di `/crate open` | uguale |
-| `/crate stats [player]` | Conteggio aperture | `admin` |
-| `/crate reload` | Ricarica config e crate | `admin` |
+| `/crate give <player> <crate> [qty]` | Physical key or virtual balance, depending on `key-type` | `admin` or `key` |
+| `/crate take <player> <crate> [qty]` | Removes inventory keys first, then the virtual balance | `admin` or `key` |
+| `/crate set <player> <crate> <qty>` | Sets the virtual balance only | `admin` or `key` |
+| `/crate lootbox <player> <crate> [qty]` | Gives the chest item | `admin` or `key` |
+| `/crate item <crate> [qty]` | Item used to place the crate block | `item` or `admin` |
+| `/crate place <crate>` | Places the crate on the targeted block | `admin` |
+| `/crate break` | Removes the targeted crate, including holograms | `admin` |
+| `/crate preview <crate>` | Opens the preview GUI | none in code |
+| `/crate open <crate>` | Opens if you have a key or a lootbox | `nyxoncrates.open.<crate>` or `open.*` |
+| `/crate open <player> <crate>` | Same check on the **target** | `admin` |
+| `/open …` | Alias of `/crate open` | same |
+| `/crate stats [player]` | Open count | `admin` |
+| `/crate reload` | Reloads config and crates | `admin` |
 
-### `/hc` e `/chiave`
+### `/hc` and `/chiave`
 
-| Comando | Cosa fa | Permesso |
+| Command | What it does | Permission |
 | :--- | :--- | :--- |
-| `/hc editor` | Lista crate | `admin` |
-| `/hc editor <crate>` | Editor di quella crate | `admin` |
-| `/chiave` (`/chiavi`, `/keys`) | Saldo inventario + virtuale | nessuno |
-| `/chiave <crate>` | Saldo di una crate | nessuno |
-| `/chiave give\|take\|set …` | Come `/crate give\|take\|set` | `admin` o `key` |
+| `/hc editor` | Crate list | `admin` |
+| `/hc editor <crate>` | Editor for that crate | `admin` |
+| `/chiave` (`/chiavi`, `/keys`) | Inventory plus virtual balance | none |
+| `/chiave <crate>` | Balance of one crate | none |
+| `/chiave give\|take\|set …` | Same as `/crate give\|take\|set` | `admin` or `key` |
 
-## Chiavi
+## Keys
 
-- **PHYSICAL** — item (`key.item`). Clic destro sul blocco crate. Per Nexo: `item: nexo:<id>` (stesso id di `/nexo give`). Il model Nexo resta intatto.
-- **VIRTUAL** — saldo in SQLite/MySQL. Clic destro sul blocco o pulsante Apri in preview.
-- **LOOTBOX** — forziere in mano, clic destro ovunque. Usa sempre l’animazione `lootbox`.
+- **PHYSICAL** — an item (`key.item`). Right-click the crate block. For Nexo: `item: nexo:<id>` (the same id as `/nexo give`). The Nexo model is left intact.
+- **VIRTUAL** — a balance in SQLite or MySQL. Right-click the block, or press Open in the preview.
+- **LOOTBOX** — a chest in hand, right-click anywhere. Always uses the `lootbox` animation.
 
-`keys.yml` è aspetto e suoni. L’ID sotto `keys:` deve coincidere col nome file della crate. `item: nexo:<id>` lì sovrascrive `key.item` della crate.
+`keys.yml` is looks and sounds. The id under `keys:` must match the crate file name. `item: nexo:<id>` there overrides the crate's `key.item`.
 
-`/crate give` su una crate PHYSICAL/LOOTBOX dà l’item; su VIRTUAL aggiorna il database.
+`/crate give` on a PHYSICAL or LOOTBOX crate gives the item. On VIRTUAL it updates the database.
 
-In `/hc editor` tieni l’item Nexo in mano e cliccalo sullo slot **Item chiave**.
+In `/hc editor`, hold the Nexo item and click the **key item** slot.
 
-## Reward
+## Rewards
 
-L’item in preview è solo display, **tranne** se il reward non ha `commands`.
+The preview item is display only, **unless** the reward has no `commands`.
 
-- Con `commands:` vengono eseguiti solo i command (soldi, give, ecc.). L’icona non viene data.
-- Senza `commands:` il plugin dà l’item configurato in `item:` (vanilla, MMOItems, Nexo, ItemsAdder).
+- With `commands:`, only the commands run (money, give, and so on). The icon is not given.
+- Without `commands:`, the plugin gives the item in `item:` (vanilla, MMOItems, Nexo, ItemsAdder).
 
-`give` accetta entrambi gli ordini e risolve gli ID custom:
+`give` accepts both orders and resolves custom ids:
 
 ```
 give %player% diamond 3
@@ -94,64 +94,64 @@ nexo give %player% ruby_sword 1
 money give %player% 5000
 ```
 
-Placeholder nei command: `%player%`.
+Placeholder in commands: `%player%`.
 
-## Animazioni di apertura
+## Open animations
 
-Cinque tipi (`animation:` nella crate). Le lootbox ignorano il campo e usano `lootbox`.
+Five types (`animation:` on the crate). Lootboxes ignore the field and use `lootbox`.
 
-| Nome | Dove |
+| Name | Where |
 | :--- | :--- |
-| `csgo` | GUI, ticker orizzontale |
-| `roulette` | GUI, ruota col puntatore |
-| `roll` | Mondo, premi sopra il blocco |
-| `spiral` | Mondo, spirale di particelle |
-| `lootbox` | Mondo, forziere che si apre |
+| `csgo` | GUI, horizontal ticker |
+| `roulette` | GUI, wheel with a pointer |
+| `roll` | World, rewards above the block |
+| `spiral` | World, particle spiral |
+| `lootbox` | World, a chest that opens |
 
-Idle (`idle-effect:`): `gold_orbit`, `rune_helix`, `amethyst_pulse`, `soul_helix`, `flame_ring`, `portal_spiral`, `cherry_rain`, oppure `none`.
+Idle (`idle-effect:`): `gold_orbit`, `rune_helix`, `amethyst_pulse`, `soul_helix`, `flame_ring`, `portal_spiral`, `cherry_rain`, or `none`.
 
 ## Preview
 
-Ogni slot si configura in `preview.slots`. Slot `0`–`53`. Range `"10-16"`, lista `"10,13,16"`. `reward` = slot premi (paginati).
+Each slot is set in `preview.slots`. Slots `0`–`53`. A range `"10-16"`, a list `"10,13,16"`. `reward` marks reward slots (paged).
 
-Azioni pulsante: `OPEN_CRATE`, `CLOSE`, `NEXT_PAGE`, `PREVIOUS_PAGE`, `COMMAND:<cmd>`, `PLAYER_COMMAND:<cmd>`, `MESSAGE:<msg>`.
+Button actions: `OPEN_CRATE`, `CLOSE`, `NEXT_PAGE`, `PREVIOUS_PAGE`, `COMMAND:<cmd>`, `PLAYER_COMMAND:<cmd>`, `MESSAGE:<msg>`.
 
-Se manca `slots:`, viene ancora letto il layout vecchio (`pattern` / `items` / `reward-slots`).
+If `slots:` is missing, the old layout is still read (`pattern` / `items` / `reward-slots`).
 
-`%keys%` in preview è il conteggio delle **chiavi fisiche** in inventario, non il saldo virtuale.
+`%keys%` in the preview is the count of **physical keys** in the inventory, not the virtual balance.
 
 ## PlaceholderAPI (`%nyxoncrates_…%`)
 
-| Placeholder | Valore |
+| Placeholder | Value |
 | :--- | :--- |
-| `opened_<crate>` | Aperture del player |
-| `keys_<crate>` | Saldo **virtuale** |
-| `milestone_<crate>_<id>` | `n/richieste` o `Completato` |
-| `leaderboard_<crate>_<page>_<row>` | `nome - aperture` |
-| `leaderboard_<crate>_<page>_<row>_name` | Nome |
-| `leaderboard_<crate>_<page>_<row>_amount` | Aperture |
+| `opened_<crate>` | Opens by that player |
+| `keys_<crate>` | **Virtual** balance |
+| `milestone_<crate>_<id>` | `n/required` or `Completed` |
+| `leaderboard_<crate>_<page>_<row>` | `name - opens` |
+| `leaderboard_<crate>_<page>_<row>_name` | Name |
+| `leaderboard_<crate>_<page>_<row>_amount` | Opens |
 
-Nella GUI preview (titolo/lore): `%crate%`, `%crate_plain%`, `%player%`, `%keys%`, `%rewards%`, `%totalweight%`, `%page%`, `%total_pages%`, `%prev_page%`, `%next_page%`. Nei lore premio: `%chance%`, `%rarity%`, `%weight%`, `%id%`, `%permission%`.
+In the preview GUI (title and lore): `%crate%`, `%crate_plain%`, `%player%`, `%keys%`, `%rewards%`, `%totalweight%`, `%page%`, `%total_pages%`, `%prev_page%`, `%next_page%`. On reward lore: `%chance%`, `%rarity%`, `%weight%`, `%id%`, `%permission%`.
 
-## Item esterni
+## External items
 
-| Formato | Esempio |
+| Format | Example |
 | :--- | :--- |
 | Vanilla | `item: DIAMOND` |
 | ItemsAdder | `item: 'itemsadder:pack:ruby_sword'` |
 | MMOItems | `item: 'mmoitems:SWORD:EXCALIBUR'` |
 | Nexo | `item: 'nexo:ruby_sword'` |
 
-`lore-override: false` (e senza `name`) lascia nome/lore del plugin item. Dopo `/mi reload`, load Nexo o pack ItemsAdder le icone crate si aggiornano.
+`lore-override: false` (and no `name`) keeps the item plugin's name and lore. After `/mi reload`, a Nexo load, or an ItemsAdder pack load, crate icons refresh.
 
-Blocco display: `display.block: 'nexo:my_crate'` piazza blocco/furniture Nexo se quell’id ce l’ha.
+Display block: `display.block: 'nexo:my_crate'` places a Nexo block or furniture when that id has one.
 
-In `/hc editor` tieni l’item e clicca lo slot materiale del reward o lo slot **Item chiave** (senza shift).
+In `/hc editor`, hold the item and click the reward material slot or the **key item** slot (without shift).
 
-## Esempio crate
+## Example crate
 
 ```yaml
-display-name: '<gold>Crate esempio</gold>'
+display-name: '<gold>Example crate</gold>'
 key-type: PHYSICAL
 key:
   item: TRIPWIRE_HOOK
@@ -168,18 +168,18 @@ preview:
     "19-25": reward
     "39":
       item: NETHER_STAR
-      name: '<green>Apri</green>'
+      name: '<green>Open</green>'
       action: OPEN_CRATE
 
 rewards:
-  - id: diamanti
+  - id: diamonds
     item: DIAMOND
     amount: 3
     commands:
       - 'give %player% diamond 3'
     weight: 80
 
-  - id: soldi
+  - id: money
     item: GOLD_INGOT
     amount: 1
     commands:
@@ -187,7 +187,7 @@ rewards:
     weight: 20
 ```
 
-Il secondo reward mostra un lingotto in preview e dà solo i soldi.
+The second reward shows an ingot in the preview and pays money only.
 
 ## Database
 
@@ -197,7 +197,7 @@ database:
   driver: sqlite   # sqlite | mysql | mariadb
 ```
 
-SQLite: `plugins/modernCrates/data.db` (aperture, leaderboard, chiavi virtuali, milestone). MySQL: `driver: mysql`, `host`, `port`, `database`, `user`, `password`.
+SQLite: `plugins/modernCrates/data.db` (opens, leaderboard, virtual keys, milestones). MySQL: `driver: mysql`, plus `host`, `port`, `database`, `user`, `password`.
 
 ## License
 

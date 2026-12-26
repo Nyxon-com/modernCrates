@@ -1,4 +1,8 @@
+![modernCrates: physical keys, virtual keys and lootboxes with an in-game editor](.github/banner.jpg)
+
 # ModernCrates
+
+**[Open a crate in your browser](https://nyxon-dun.vercel.app/minecraft#crates)**, no download needed.
 
 Crates for Paper 26.2 (`paper-api` 26.2.build.134, Java 25, version 1.0.1). Physical keys, virtual keys, and lootboxes, an in-game editor, and a per-slot preview. Rewards can be vanilla, MMOItems, ItemsAdder, or Nexo.
 
